@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Ganti semua alamat di berkas ini bila portal pindah domain (lihat README.md) -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://tutorp3hdarussunah.example.com/</loc>
+    <loc>https://tutorp3hdarussunah.netlify.app/</loc>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>

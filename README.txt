@@ -16,7 +16,10 @@ robots.txt            -> Instruksi untuk crawler mesin pencari
 sitemap.xml           -> Peta situs dasar untuk SEO
 site.webmanifest       -> Manifest PWA (nama app, warna tema, ikon)
 _headers              -> Header keamanan & caching (format Netlify/Cloudflare Pages)
-README-HOSTING.txt    -> Panduan upload ke hosting
+.nojekyll             -> Penanda agar GitHub Pages tidak memproses folder ini dengan Jekyll
+README.md             -> Panduan singkat + cara deploy ke GitHub Pages
+README-HOSTING.txt    -> Panduan upload ke hosting (GitHub Pages, Netlify, Cloudflare, cPanel)
+AUDIT-LINK-DAN-UIUX.md   -> Laporan audit link & UI/UX terbaru
 AUDIT-DAN-REKOMENDASI.md -> Catatan audit desain & rekomendasi lanjutan dari Claude
 
 STRUKTUR NAVIGASI

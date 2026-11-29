@@ -266,3 +266,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const emailEl = document.getElementById('emailInput');
   if (emailEl) emailEl.addEventListener('keydown', e => { if (e.key === 'Enter') generatorRun(); });
 });
+
+/* ── AKSESIBILITAS: elemen klik tanpa href tetap bisa dioperasikan via keyboard ── */
+document.querySelectorAll('a[onclick]:not([href]), .qc-card, .news-item').forEach(el => {
+  if (!el.hasAttribute('role')) el.setAttribute('role', 'button');
+  if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+  el.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+  });
+});

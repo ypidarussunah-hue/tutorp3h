@@ -67,7 +67,11 @@ content="Tutor P3H Darussunah">
           <button class="side-link" data-tab="unduh" onclick="showTab('unduh')" role="tab"><i class="fas fa-cloud-download-alt"></i> Unduh Dokumen</button>
           <button class="side-link" data-tab="syarat" onclick="showTab('syarat')" role="tab"><i class="fas fa-file-contract"></i> Syarat &amp; Pakta</button>
           <button class="side-link" data-tab="faq" onclick="showTab('faq')" role="tab"><i class="fas fa-question-circle"></i> FAQ &ndash; Tanya Jawab SEHATI</button>
-          <a class="side-link" href="https://wa.me/6281386108624?text=Halo%20Admin%20LP3H%20Darussunah,%20saya%20P3H%20ingin%20berkonsultasi..." target="_blank" rel="noopener"><i class="fas fa-headset"></i> Help Desk</a>
+          <!-- ★★★ BARU 1: dua tautan utilitas sidebar (mulai) ★★★ -->
+          <a class="side-link" href="https://lp3h-darussunah-cari-produk.workspace-340491.chatgpt.site/" target="_blank" rel="noopener noreferrer" aria-label="Cari No. KBLI / Produk (buka di tab baru)"><i class="fas fa-search"></i> Cari No. KBLI <i class="fas fa-arrow-up-right-from-square side-ext" aria-hidden="true"></i></a>
+          <a class="side-link" href="https://cari-rpu-rpa.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Cari RPU dan RPH Nasional (buka di tab baru)"><i class="fas fa-search"></i> Cari RPU &amp; RPA <i class="fas fa-arrow-up-right-from-square side-ext" aria-hidden="true"></i></a>
+          <!-- ★★★ BARU 1 (selesai) ★★★ -->
+          <a class="side-link" href="https://wa.me/6281386108624?text=Halo%20Admin%20LP3H%20Darussunah,%20saya%20P3H%20ingin%20berkonsultasi..." target="_blank" rel="noopener noreferrer"><i class="fas fa-headset"></i> Help Desk</a>
         </div>
       </div>
 
@@ -94,7 +98,7 @@ content="Tutor P3H Darussunah">
     </nav>
   </div>
 
-  <a href="https://wa.me/6281386108624?text=Halo%20Admin%20LP3H%20Darussunah,%20saya%20P3H%20ingin%20berkonsultasi..." target="_blank" rel="noopener" class="side-help-card">
+  <a href="https://wa.me/6281386108624?text=Halo%20Admin%20LP3H%20Darussunah,%20saya%20P3H%20ingin%20berkonsultasi..." target="_blank" rel="noopener noreferrer" class="side-help-card">
     <div class="shc-icon"><i class="fas fa-headset"></i></div>
     <div><strong>Butuh Bantuan?</strong><span>Hubungi Help Desk</span></div>
   </a>
@@ -113,10 +117,10 @@ content="Tutor P3H Darussunah">
         <span>P3H DSN</span>
         <i class="fas fa-chevron-down"></i>
         <div class="profile-dropdown" id="profileDropdown">
-          <a href="#" onclick="return false;"><i class="fas fa-id-badge"></i> Data Pribadi</a>
-          <a href="#" onclick="return false;"><i class="fas fa-gear"></i> Pengaturan Akun</a>
+          <span class="dd-item" aria-disabled="true"><i class="fas fa-id-badge" aria-hidden="true"></i> Data Pribadi <em class="dd-soon">Segera</em></span>
+          <span class="dd-item" aria-disabled="true"><i class="fas fa-gear" aria-hidden="true"></i> Pengaturan Akun <em class="dd-soon">Segera</em></span>
           <hr>
-          <a href="#" onclick="return false;"><i class="fas fa-arrow-right-from-bracket"></i> Keluar</a>
+          <span class="dd-item" aria-disabled="true"><i class="fas fa-arrow-right-from-bracket" aria-hidden="true"></i> Keluar <em class="dd-soon">Segera</em></span>
         </div>
       </div>
     </div>
@@ -175,11 +179,57 @@ content="Tutor P3H Darussunah">
     <div class="dash-stat-card">
       <div class="dash-stat-icon" style="background:#C9A84C;"><i class="fas fa-book-open"></i></div>
       <div>
-        <div class="dash-stat-num">13</div>
+        <div class="dash-stat-num">15</div> <!-- ★ diubah dari 13: +2 tautan sidebar baru -->
         <div class="dash-stat-lbl">Menu &amp; Tools Aktif</div>
       </div>
     </div>
   </div>
+
+  <!-- ★★★ BARU 2: grid kartu layanan & informasi P3H (mulai) ★★★ -->
+  <div class="dash-section-head">
+    <h3>Layanan &amp; Informasi P3H</h3>
+  </div>
+  <p class="svc-sub">Semua keperluan sebelum turun ke lapangan ada di sini.</p>
+  <div class="svc-board">
+
+    <a class="svc-card svc-id" href="https://wa.me/6281386108624?text=Assalamualaikum%20Pak%20Budi,%20saya%20ingin%20mengajukan%20pembuatan%20ID%20Card%20P3H%20Darussunah." target="_blank" rel="noopener noreferrer" aria-label="Ajukan ID Card P3H via WhatsApp Pak Budi (buka di tab baru)">
+      <div class="svc-ico" aria-hidden="true"><i class="fas fa-id-card"></i></div>
+      <h4>Permintaan ID Card</h4>
+      <p>Tampil resmi di setiap kunjungan. Ajukan kartu identitas P3H Darussunah dan bangun kepercayaan pelaku usaha sejak salam pertama.</p>
+      <div class="svc-badge" aria-hidden="true"><b>P3H Darussunah</b><div><i>👤</i><em></em></div></div>
+      <span class="svc-cta">Ajukan ID Card <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+    </a>
+
+    <a class="svc-card svc-surat" href="https://wa.me/6281386108624?text=Assalamualaikum%20Pak%20Budi,%20saya%20ingin%20mengurus%20Surat%20Tugas%20%2F%20Surat%20Kolaborasi%20P3H." target="_blank" rel="noopener noreferrer" aria-label="Urus Surat Tugas dan Surat Kolaborasi via WhatsApp Pak Budi (buka di tab baru)">
+      <div class="svc-ico" aria-hidden="true"><i class="fas fa-file-signature"></i></div>
+      <h4>Surat Tugas &amp; Surat Kolaborasi</h4>
+      <p>Urus surat tugas lapangan dan dokumen kerja sama tanpa ribet, supaya pendampingan berjalan sah dan lancar.</p>
+      <span class="svc-cta">Buat surat <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+    </a>
+
+    <a class="svc-card svc-ppt" href="https://wa.me/6281386108624?text=Assalamualaikum%20Pak%20Budi,%20saya%20ingin%20meminta%20Materi%20Standar%20Presentasi%20(PPT)%20sosialisasi%20halal." target="_blank" rel="noopener noreferrer" aria-label="Minta Materi Standar Presentasi PPT via WhatsApp Pak Budi (buka di tab baru)">
+      <div class="svc-ico" aria-hidden="true"><i class="fas fa-chalkboard-user"></i></div>
+      <h4>Materi Standar Presentasi (PPT)</h4>
+      <p>Slide resmi untuk sosialisasi ke pelaku usaha. Minta materinya lewat WhatsApp, lalu presentasikan dengan percaya diri.</p>
+      <span class="svc-cta">Minta slide <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+    </a>
+
+    <a class="svc-card svc-tips" href="https://wa.me/6281386108624?text=Assalamualaikum%20Pak%20Budi,%20saya%20ingin%20konsultasi%20Tips%20%26%20Trik%20pendampingan%20P3H%20di%20lapangan." target="_blank" rel="noopener noreferrer" aria-label="Konsultasi Tips dan Trik P3H via WhatsApp Pak Budi (buka di tab baru)">
+      <div class="svc-ico" aria-hidden="true"><i class="fas fa-lightbulb"></i></div>
+      <h4>Tips &amp; Trik P3H</h4>
+      <p>Jurus praktis memangkas waktu pendampingan dan mengatasi kendala yang sering muncul di lapangan.</p>
+      <span class="svc-cta">Baca tips <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+    </a>
+
+    <a class="svc-card svc-diskusi" href="https://wa.me/6281386108624?text=Assalamualaikum%20Pak%20Budi,%20saya%20ingin%20meminta%20link%20untuk%20bergabung%20ke%20grup%20diskusi%20P3H%20Darussunah." target="_blank" rel="noopener noreferrer" aria-label="Minta link grup diskusi P3H via WhatsApp Pak Budi (buka di tab baru)">
+      <div class="svc-ico" aria-hidden="true"><i class="fas fa-people-group"></i></div>
+      <h4>Link Diskusi P3H</h4>
+      <p>Punya kendala? Tanya, berbagi, dan koordinasi bersama sesama pendamping. Tidak ada yang berjalan sendirian.</p>
+      <span class="svc-cta">Gabung diskusi <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+    </a>
+
+  </div>
+  <!-- ★★★ BARU 2 (selesai) ★★★ -->
 
   <div class="dash-section-head">
     <h3>Menu Cepat</h3>
@@ -902,15 +952,15 @@ content="Tutor P3H Darussunah">
     <div class="card-title"><i class="fas fa-toolbox"></i> Tools &amp; Link Pendukung P3H</div>
     <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
       <a onclick="showTab('generator')" class="quick-link-btn" style="background:#1B3A6B;color:white;cursor:pointer;"><i class="fas fa-at"></i> Email Generator</a>
-      <a href="https://ptsp.halal.go.id" target="_blank" class="quick-link-btn" style="background:var(--emerald);color:white;"><i class="fas fa-globe"></i> SIHALAL / PTSP Halal</a>
-      <a href="#" class="quick-link-btn" style="background:var(--gold);color:var(--emerald-dark);"><i class="fas fa-file-excel"></i> Template Database PU</a>
+      <a href="https://ptsp.halal.go.id" target="_blank" class="quick-link-btn" style="background:var(--emerald);color:white;" rel="noopener noreferrer"><i class="fas fa-globe"></i> SIHALAL / PTSP Halal</a>
+      <a href="https://wa.me/6281386108624?text=Assalamualaikum%20Pak%20Budi,%20saya%20ingin%20meminta%20Template%20Database%20Pelaku%20Usaha%20(PU)%20P3H%20Darussunah." target="_blank" rel="noopener noreferrer" class="quick-link-btn" style="background:var(--gold);color:var(--emerald-dark);"><i class="fas fa-file-excel" aria-hidden="true"></i> Template Database PU</a>
     </div>
     <div class="info-box" style="background:#fff3cd;border-color:#f0c080;margin-bottom:0;">
       <i class="fas fa-university" style="color:var(--gold-dark);"></i>
       <div>
         <p style="color:var(--gold-dark);font-weight:700;margin-bottom:4px;">Update Rekening untuk Fee Pendampingan</p>
         <p style="color:var(--gold-dark);font-size:12px;line-height:1.75;">
-          1. Login ke <a href="https://ptsp.halal.go.id" target="_blank" style="color:var(--gold-dark);font-weight:700;">ptsp.halal.go.id</a><br>
+          1. Login ke <a href="https://ptsp.halal.go.id" target="_blank" style="color:var(--gold-dark);font-weight:700;" rel="noopener noreferrer">ptsp.halal.go.id</a><br>
           2. Menu <strong>Profile PPH → Ubah</strong><br>
           3. Pilih Nama Bank &amp; isi Nomor Rekening (tanpa spasi)<br>
           4. <strong>PENTING:</strong> Nama rekening wajib sama dengan nama KTP Petugas<br>
@@ -935,7 +985,7 @@ content="Tutor P3H Darussunah">
     <div>
       <h3>Channel Resmi LP3H Darussunah</h3>
       <p>Tutorial lengkap pendampingan halal, update regulasi BPJPH, dan panduan SEHATI tersedia di channel resmi kami.</p>
-      <a href="https://www.youtube.com/@lp3hdarussunah" target="_blank" class="btn-yt">
+      <a href="https://www.youtube.com/@lp3hdarussunah" target="_blank" class="btn-yt" rel="noopener noreferrer">
         <i class="fab fa-youtube"></i> Kunjungi Channel YouTube
       </a>
     </div>
@@ -1044,7 +1094,7 @@ content="Tutor P3H Darussunah">
     <div style="text-align:center;margin-bottom:16px;">
       <img src="https://drive.google.com/thumbnail?id=1M4rfbXNUnPtat5G6XFYWuXIu0_4gj2eZ&sz=w800" alt="Alur Kerja P3H Darussunah" style="width:100%;max-width:560px;border-radius:12px;border:1px solid var(--gray-200);box-shadow:var(--shadow-md);" onerror="this.src='https://placehold.co/560x320/006633/ffffff?text=Alur+Kerja+P3H'">
     </div>
-    <a href="https://drive.google.com/uc?export=download&id=1M4rfbXNUnPtat5G6XFYWuXIu0_4gj2eZ" target="_blank" class="btn-yt" style="display:flex;justify-content:center;background:var(--emerald);color:white;width:100%;border-radius:9px;padding:12px;">
+    <a href="https://drive.google.com/uc?export=download&id=1M4rfbXNUnPtat5G6XFYWuXIu0_4gj2eZ" target="_blank" class="btn-yt" style="display:flex;justify-content:center;background:var(--emerald);color:white;width:100%;border-radius:9px;padding:12px;" rel="noopener noreferrer">
       <i class="fas fa-download"></i>&nbsp; Simpan Gambar Alur Kerja
     </a>
   </div>
@@ -1055,7 +1105,7 @@ content="Tutor P3H Darussunah">
     <div style="text-align:center;margin-bottom:16px;">
       <img src="https://drive.google.com/thumbnail?id=1b6ah_O4EvOlEU22ciGH3H7L1UB4hXcjn&sz=w800" alt="Panduan KBLI LP3H Darussunah" style="width:100%;max-width:560px;border-radius:12px;border:1px solid var(--gray-200);box-shadow:var(--shadow-md);" onerror="this.src='https://placehold.co/560x320/C9A84C/004422?text=Panduan+KBLI'">
     </div>
-    <a href="https://drive.google.com/uc?export=download&id=1b6ah_O4EvOlEU22ciGH3H7L1UB4hXcjn" target="_blank" class="btn-yt" style="display:flex;justify-content:center;background:var(--emerald);color:white;width:100%;border-radius:9px;padding:12px;">
+    <a href="https://drive.google.com/uc?export=download&id=1b6ah_O4EvOlEU22ciGH3H7L1UB4hXcjn" target="_blank" class="btn-yt" style="display:flex;justify-content:center;background:var(--emerald);color:white;width:100%;border-radius:9px;padding:12px;" rel="noopener noreferrer">
       <i class="fas fa-download"></i>&nbsp; Simpan Gambar Kode KBLI
     </a>
   </div>
@@ -1072,7 +1122,7 @@ content="Tutor P3H Darussunah">
           <span>Wajib dibawa saat Verval</span>
         </div>
       </div>
-      <a href="https://drive.google.com/file/d/148lZsipnVr4ORFukxZqpsFO7spLPbEqM/view?usp=sharing" target="_blank" class="btn-download"><i class="fas fa-download"></i> Unduh</a>
+      <a href="https://drive.google.com/file/d/148lZsipnVr4ORFukxZqpsFO7spLPbEqM/view?usp=sharing" target="_blank" class="btn-download" rel="noopener noreferrer"><i class="fas fa-download"></i> Unduh</a>
     </div>
 
     <div class="download-item">
@@ -1083,7 +1133,7 @@ content="Tutor P3H Darussunah">
           <span>Tutorial OSS RBA</span>
         </div>
       </div>
-      <a href="https://drive.google.com/file/d/1QRSmf5BRVuTBHw9GLc6PVPgwpc139U5q/view?usp=sharing" target="_blank" class="btn-download"><i class="fas fa-download"></i> Unduh</a>
+      <a href="https://drive.google.com/file/d/1QRSmf5BRVuTBHw9GLc6PVPgwpc139U5q/view?usp=sharing" target="_blank" class="btn-download" rel="noopener noreferrer"><i class="fas fa-download"></i> Unduh</a>
     </div>
 
     <div class="download-item">
@@ -1094,7 +1144,7 @@ content="Tutor P3H Darussunah">
           <span>Langkah Registrasi Akun</span>
         </div>
       </div>
-      <a href="https://drive.google.com/file/d/1V1Q_GZhV_tdZ4mzEI4GIwSAnNvyOh3-k/view?usp=sharing" target="_blank" class="btn-download"><i class="fas fa-download"></i> Unduh</a>
+      <a href="https://drive.google.com/file/d/1V1Q_GZhV_tdZ4mzEI4GIwSAnNvyOh3-k/view?usp=sharing" target="_blank" class="btn-download" rel="noopener noreferrer"><i class="fas fa-download"></i> Unduh</a>
     </div>
 
     <div class="download-item">
@@ -1105,7 +1155,7 @@ content="Tutor P3H Darussunah">
           <span>Referensi Rumah Potong Hewan bersertifikat</span>
         </div>
       </div>
-      <a href="https://docs.google.com/spreadsheets/d/145F57ItEfHZ1eLai1KShWzutOK5oOihY/edit?usp=drive_link&ouid=115821456465762212642&rtpof=true&sd=true" target="_blank" class="btn-download"><i class="fas fa-download"></i> Unduh</a>
+      <a href="https://docs.google.com/spreadsheets/d/145F57ItEfHZ1eLai1KShWzutOK5oOihY/edit?usp=drive_link&ouid=115821456465762212642&rtpof=true&sd=true" target="_blank" class="btn-download" rel="noopener noreferrer"><i class="fas fa-download"></i> Unduh</a>
     </div>
 
     <div class="download-item">
@@ -1117,7 +1167,7 @@ content="Tutor P3H Darussunah">
         </div>
       </div>
       <!-- Ganti LINK_PDF_VERIFIKASI_ANDA dengan link Google Drive EXCEL -->
-      <a href="https://docs.google.com/spreadsheets/d/13qqPFmGu-0JStloGIwMw-qNHDeIXwr2B/edit?usp=sharing&ouid=115821456465762212642&rtpof=true&sd=true" target="_blank" class="btn-download"><i class="fas fa-download"></i> Unduh</a>
+      <a href="https://docs.google.com/spreadsheets/d/13qqPFmGu-0JStloGIwMw-qNHDeIXwr2B/edit?usp=sharing&ouid=115821456465762212642&rtpof=true&sd=true" target="_blank" class="btn-download" rel="noopener noreferrer"><i class="fas fa-download"></i> Unduh</a>
     </div>
 
     <div class="download-item">
@@ -1129,7 +1179,7 @@ content="Tutor P3H Darussunah">
         </div>
       </div>
       <!-- Ganti LINK_PDF_PERBAIKAN_ANDA dengan link Google Drive PDF -->
-      <a href="https://drive.google.com/file/d/1v5RxK5KyIBt52Pa-Kl21e2pbb-G57a-c/view?usp=sharing" target="_blank" class="btn-download"><i class="fas fa-download"></i> Unduh</a>
+      <a href="https://drive.google.com/file/d/1v5RxK5KyIBt52Pa-Kl21e2pbb-G57a-c/view?usp=sharing" target="_blank" class="btn-download" rel="noopener noreferrer"><i class="fas fa-download"></i> Unduh</a>
     </div>
   </div>
 
@@ -1138,9 +1188,9 @@ content="Tutor P3H Darussunah">
     <div class="card-title"><i class="fas fa-link" style="color:var(--emerald);"></i> 4. Link Akses Cepat — Sistem Resmi</div>
     <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
       <a onclick="showTab('generator')" class="quick-link-btn" style="background:#1B3A6B;color:white;cursor:pointer;"><i class="fas fa-at"></i> Email Generator</a>
-      <a href="https://oss.go.id/" target="_blank" class="quick-link-btn" style="background:#2c3e50;color:white;"><i class="fas fa-external-link-alt"></i> Website OSS</a>
-      <a href="https://ptsp.halal.go.id" target="_blank" class="quick-link-btn" style="background:var(--emerald);color:white;"><i class="fas fa-globe"></i> SIHALAL / PTSP</a>
-      <a href="#" class="quick-link-btn" style="background:var(--gold);color:var(--emerald-dark);"><i class="fas fa-file-excel"></i> Template Database</a>
+      <a href="https://oss.go.id/" target="_blank" class="quick-link-btn" style="background:#2c3e50;color:white;" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> Website OSS</a>
+      <a href="https://ptsp.halal.go.id" target="_blank" class="quick-link-btn" style="background:var(--emerald);color:white;" rel="noopener noreferrer"><i class="fas fa-globe"></i> SIHALAL / PTSP</a>
+      <a href="https://wa.me/6281386108624?text=Assalamualaikum%20Pak%20Budi,%20saya%20ingin%20meminta%20Template%20Database%20Pelaku%20Usaha%20(PU)%20P3H%20Darussunah." target="_blank" rel="noopener noreferrer" class="quick-link-btn" style="background:var(--gold);color:var(--emerald-dark);"><i class="fas fa-file-excel" aria-hidden="true"></i> Template Database</a>
     </div>
     <div class="tip-box">
       <i class="fas fa-info-circle"></i>
@@ -1906,13 +1956,13 @@ content="Tutor P3H Darussunah">
   </div>
 </div>
 
-<main>
+<div class="kbli-groups">
   <div id="kbliGroups"></div>
   <div class="no-result" id="kbliNoResult" style="display:none;">
     <span class="emoji">🔎</span>
     Tidak ditemukan KBLI atau produk yang cocok. Coba kata kunci lain.
   </div>
-</main>
+</div>
 
 <div class="kbli-footer-note">
   <div class="footer-inner">
@@ -1952,14 +2002,14 @@ content="Tutor P3H Darussunah">
   <p class="footer-copy">&copy; 2026 LP3H Darussunah · Portal Tutor Digital P3H · Semua materi dilindungi undang-undang dilarang menyebarkan di luar P3H Darussunah</p>
 </footer>
 
+</main>
 </div><!-- /content-col -->
 </div><!-- /app-shell -->
 
 <!-- WA Floating Button -->
-<a href="https://wa.me/6281386108624?text=Halo%20Admin%20LP3H%20Darussunah,%20saya%20P3H%20ingin%20berkonsultasi..." class="wa-helpdesk" target="_blank">
-  <i class="fab fa-whatsapp"></i>
+<a href="https://wa.me/6281386108624?text=Halo%20Admin%20LP3H%20Darussunah,%20saya%20P3H%20ingin%20berkonsultasi..." class="wa-helpdesk" target="_blank" rel="noopener noreferrer" aria-label="Chat Help Desk LP3H Darussunah via WhatsApp (buka di tab baru)">
+  <i class="fab fa-whatsapp" aria-hidden="true"></i>
 </a>
-
 <script src="js/main.js"></script>
 </body>
 </html>

@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tutorp3hdarussunah.example.com/sitemap.xml
+# Samakan alamat ini dengan sitemap.xml bila portal pindah domain
+Sitemap: https://tutorp3hdarussunah.netlify.app/sitemap.xml
