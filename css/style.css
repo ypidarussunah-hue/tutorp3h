@@ -1228,38 +1228,7 @@ footer{
    (dipindahkan dari <style> inline di index.html)
    ═══════════════════════════════════════ */
 .side-link .side-ext{margin-left:auto;font-size:10px;opacity:.55}
-.svc-sub{margin:-6px 0 14px;font-size:13px;color:var(--gray-600,#4b5563)}
-.svc-board{display:grid;grid-template-columns:1.15fr 1fr 1fr;grid-auto-rows:1fr;gap:14px;margin:0 0 26px}
-.svc-card{--c:#1B3A6B;--t:#eef2fa;--b:rgba(27,58,107,.2);position:relative;display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:16px;background:var(--t);border:1px solid var(--b);color:#1f2937;text-decoration:none;overflow:hidden;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
-.svc-card:hover,.svc-card:focus-visible{transform:translateY(-4px);border-color:var(--c);box-shadow:0 14px 28px -12px var(--c)}
-.svc-card:focus-visible{outline:3px solid #C9A84C;outline-offset:2px}
-.svc-ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--c);color:#fff;font-size:20px;transition:transform .25s ease}
-.svc-card:hover .svc-ico{transform:rotate(-8deg) scale(1.1)}
-.svc-card h4{margin:6px 0 0;font:800 16px/1.3 'Plus Jakarta Sans',sans-serif;color:var(--c);text-wrap:balance}
-.svc-card p{margin:0;font-size:14px;line-height:1.55;color:#4b5563}
-.svc-cta{margin-top:auto;padding-top:12px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.1px;color:var(--c)}
-.svc-cta i{font-size:11px;transition:transform .25s ease}
-.svc-card:hover .svc-cta i{transform:translate(3px,-3px)}
-.svc-id{--c:#fff;grid-row:span 2;background:linear-gradient(155deg,#1B3A6B 0%,#2c58a3 100%);border-color:transparent;padding:22px}
-.svc-id h4{font-size:21px;line-height:1.25;color:#fff}.svc-id p{color:#e3ecfb;font-size:14px;line-height:1.6}
-.svc-id .svc-ico{background:#C9A84C;color:#1B3A6B;width:52px;height:52px;font-size:23px}
-.svc-id .svc-cta{color:#fff}
-.svc-id:hover{box-shadow:0 16px 32px -12px rgba(27,58,107,.7)}
-.svc-badge{margin:auto 0 0 auto;width:150px;padding:10px;border-radius:12px;background:#fff;color:#1B3A6B;transform:rotate(6deg);transition:transform .3s ease;box-shadow:0 8px 18px -6px rgba(0,0,0,.4)}
-.svc-id:hover .svc-badge{transform:rotate(0) scale(1.04)}
-.svc-badge b{display:block;font-size:10.5px;line-height:1.2;border-bottom:3px solid #C9A84C;padding-bottom:5px}
-.svc-badge div{display:flex;align-items:center;gap:7px;margin-top:8px}
-.svc-badge i{width:30px;height:30px;border-radius:50%;background:#dbe5f7;display:grid;place-items:center;font-size:13px;font-style:normal}
-.svc-badge em{flex:1;height:6px;border-radius:3px;background:#dbe5f7;box-shadow:0 10px 0 #eef2fa}
-.svc-surat{--c:#166534;--t:#e8f6ee;--b:rgba(21,128,61,.25)}
-.svc-ppt{--c:#8a6414;--t:#fbf3dc;--b:rgba(184,137,43,.35)}
-.svc-ppt .svc-ico{background:#C9A84C;color:#3b2a05}
-.svc-tips{--c:#6d28d9;--t:#f1ebfe;--b:rgba(109,40,217,.25)}
-.svc-diskusi{--c:#0e7490;--t:#e2f4f8;--b:rgba(14,116,144,.28)}
-@media(max-width:900px){.svc-board{grid-template-columns:1fr 1fr;grid-auto-rows:auto}.svc-id{grid-row:auto;grid-column:1/-1}}
-@media(min-width:561px) and (max-width:900px){.svc-board .svc-card:not(.svc-id){min-height:150px}}
-@media(max-width:560px){.svc-board{grid-template-columns:1fr}.svc-badge{margin-top:12px}}
-@media(prefers-reduced-motion:reduce){.svc-card,.svc-ico,.svc-badge,.svc-cta i{transition:none}.svc-card:hover,.svc-card:hover .svc-ico,.svc-card:hover .svc-cta i,.svc-id:hover .svc-badge{transform:none}.svc-badge{transform:none}}
+
 
 /* ═══════════════════════════════════════
    PERBAIKAN MOBILE: FAB WHATSAPP TIDAK MENUTUPI TOMBOL/CTA
