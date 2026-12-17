@@ -716,3 +716,595 @@ body {
     animation: none;
   }
 }
+
+
+/* ═══════════════════════════════════════════════════════
+   UPGRADE v2027.1: NOTIFIKASI POPOVER & DIALOG INTERAKTIF
+═══════════════════════════════════════════════════════ */
+.news-item-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Topbar Notification Popover */
+.notif-wrap {
+  position: relative;
+}
+
+.notif-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(320px, calc(100vw - 28px));
+  background: #ffffff;
+  border: 1px solid var(--portal-border);
+  border-radius: 14px;
+  box-shadow: 0 14px 36px rgba(9, 52, 78, 0.22);
+  padding: 8px;
+  display: none;
+  z-index: 260;
+}
+
+.notif-dropdown.open {
+  display: block;
+}
+
+.notif-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px 10px;
+  border-bottom: 1px solid #e6f0f5;
+  margin-bottom: 6px;
+}
+
+.notif-head strong {
+  font-size: 13px;
+  color: var(--portal-ink);
+}
+
+.notif-badge {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  background: #fef3c7;
+  color: #8a6a1f;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.notif-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.notif-item:hover {
+  background: #eef7fb;
+}
+
+.notif-item i {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #e1f2f8;
+  color: var(--portal-teal);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.notif-item strong {
+  display: block;
+  font-size: 12.5px;
+  color: var(--portal-ink);
+  margin-bottom: 2px;
+}
+
+.notif-item span {
+  display: block;
+  font-size: 11.5px;
+  color: var(--portal-muted);
+  line-height: 1.45;
+}
+
+/* Dialog Lapangan — Progress Bar */
+.dialog-progress-card {
+  background: var(--portal-surface);
+  border: 1px solid var(--portal-border);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  box-shadow: var(--portal-shadow);
+}
+
+.dialog-progress-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.dialog-progress-label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--portal-teal);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  margin-bottom: 2px;
+}
+
+.dialog-progress-top strong {
+  font-size: 15px;
+  color: var(--portal-ink);
+}
+
+.dialog-progress-badge {
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #e2f3f7;
+  color: #07546a;
+}
+
+.dialog-progress-badge.complete {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.dialog-progress-track {
+  width: 100%;
+  height: 9px;
+  border-radius: 999px;
+  background: #dfeef5;
+  overflow: hidden;
+}
+
+.dialog-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #1B3A6B, #0c7b93, #C9A84C);
+  transition: width 280ms ease;
+}
+
+/* Dialog Lapangan — Grid 4 Kartu Visual */
+.dialog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.dialog-card {
+  background: var(--portal-surface);
+  border: 1px solid var(--portal-border);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--portal-shadow);
+  cursor: pointer;
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.dialog-card:hover,
+.dialog-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: #5d9bb0;
+  box-shadow: 0 14px 28px rgba(14, 82, 115, 0.16);
+}
+
+.dialog-card.is-done {
+  border-color: #86efac;
+}
+
+.dialog-thumb {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #e6f4f1;
+  border-bottom: 1px solid #d5e8ef;
+}
+
+.dialog-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 260ms ease;
+}
+
+.dialog-card:hover .dialog-thumb img {
+  transform: scale(1.03);
+}
+
+.dialog-sesi-pill {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #1B3A6B;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  padding: 4px 11px;
+  border-radius: 999px;
+  box-shadow: 0 3px 10px rgba(15, 37, 69, 0.28);
+}
+
+.dialog-done-pill {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #16a34a;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 3px 10px rgba(22, 163, 74, 0.3);
+}
+
+.dialog-done-pill[hidden] {
+  display: none;
+}
+
+.dialog-thumb-hover {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15, 37, 69, 0.72) 0%, rgba(15, 37, 69, 0.12) 55%, transparent 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 14px;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.dialog-thumb-hover span {
+  background: rgba(255, 255, 255, 0.94);
+  color: #1B3A6B;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 6px 14px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.dialog-card:hover .dialog-thumb-hover,
+.dialog-card:focus-visible .dialog-thumb-hover {
+  opacity: 1;
+}
+
+.dialog-card-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 8px;
+}
+
+.dialog-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--portal-muted);
+}
+
+.dialog-meta-row i {
+  color: var(--portal-teal);
+  margin-right: 4px;
+}
+
+.dialog-card-body h3 {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--portal-ink);
+  line-height: 1.3;
+}
+
+.dialog-card-body p {
+  font-size: 13px;
+  color: var(--portal-muted);
+  line-height: 1.55;
+  margin-bottom: 6px;
+}
+
+.dialog-card-footer {
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.dialog-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  border-radius: 10px;
+  background: #C9A84C;
+  color: #122945;
+  font-size: 13px;
+  font-weight: 800;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.dialog-card:hover .dialog-cta {
+  background: #1B3A6B;
+  color: #ffffff;
+}
+
+/* Proportional Lightbox Modal */
+.dialog-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgba(9, 24, 42, 0.82);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.dialog-modal.open {
+  display: flex;
+}
+
+.dialog-modal-panel {
+  width: 100%;
+  max-width: 880px;
+  height: min(92vh, 880px);
+  background: #f4f8fb;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.dialog-modal-head {
+  background: linear-gradient(106deg, #1B3A6B, #0F2545);
+  color: #ffffff;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.dialog-modal-title-wrap {
+  min-width: 0;
+}
+
+.dialog-modal-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  background: rgba(201, 168, 76, 0.24);
+  color: #f4d687;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 3px;
+}
+
+.dialog-modal-head h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dialog-modal-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.dialog-tool-btn {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.dialog-tool-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.dialog-zoom-label {
+  min-width: 50px;
+  font-size: 11.5px;
+}
+
+.dialog-close-btn {
+  background: rgba(220, 38, 38, 0.85);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.dialog-close-btn:hover {
+  background: #dc2626;
+}
+
+.dialog-modal-viewport {
+  flex: 1;
+  overflow: auto;
+  padding: 20px 16px;
+  background: #e6eff4;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.dialog-stage {
+  width: 100%;
+  max-width: 680px;
+  transition: max-width 180ms ease;
+  margin: 0 auto;
+}
+
+.dialog-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(15, 37, 69, 0.2);
+  background: #ffffff;
+}
+
+.dialog-modal-foot {
+  background: #ffffff;
+  border-top: 1px solid #d5e5ee;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.dialog-nav-btn,
+.dialog-done-btn {
+  min-height: 38px;
+  padding: 7px 14px;
+  border-radius: 9px;
+  font: 700 12.5px/1.2 var(--font-sans);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.dialog-nav-btn {
+  background: #eef6fa;
+  border: 1px solid #c3dce8;
+  color: var(--portal-ink);
+}
+
+.dialog-nav-btn:hover:not(:disabled) {
+  background: #dceff7;
+  border-color: #7eb5ca;
+}
+
+.dialog-nav-btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.dialog-done-btn {
+  background: #C9A84C;
+  border: 1px solid #b59234;
+  color: #122945;
+}
+
+.dialog-done-btn:hover {
+  background: #d8b85c;
+}
+
+.dialog-done-btn.is-done {
+  background: #16a34a;
+  border-color: #15803d;
+  color: #ffffff;
+}
+
+@media (max-width: 760px) {
+  .dialog-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dialog-modal {
+    padding: 8px;
+  }
+  .dialog-modal-panel {
+    height: 95vh;
+  }
+  .dialog-modal-head {
+    flex-wrap: wrap;
+    padding: 10px 12px;
+  }
+  .dialog-modal-foot {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .dialog-done-btn {
+    order: -1;
+    width: 100%;
+    justify-content: center;
+  }
+  .dialog-nav-btn {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog-card,
+  .dialog-thumb img,
+  .dialog-thumb-hover,
+  .dialog-progress-fill,
+  .dialog-stage {
+    transition: none;
+  }
+  .dialog-card:hover,
+  .dialog-card:hover .dialog-thumb img {
+    transform: none;
+  }
+}
+
+/* Grid 3 kolom khusus Teknik Persuasi (3 infografis sejajar di desktop) */
+.dialog-grid.persuasi-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 1120px) {
+  .dialog-grid.persuasi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .dialog-grid.persuasi-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

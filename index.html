@@ -31,8 +31,8 @@ content="https://tutorp3hdarussunah.netlify.app">
 
 <meta property="og:site_name"
 content="Tutor P3H Darussunah">
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/style.css?v=2027.4">
+<link rel="stylesheet" href="css/dashboard.css?v=2027.4">
 </head>
 <body>
 
@@ -75,7 +75,6 @@ content="Tutor P3H Darussunah">
           <a class="side-link" href="https://lp3h-darussunah-cari-produk.workspace-340491.chatgpt.site/" target="_blank" rel="noopener noreferrer" aria-label="Cari No. KBLI / Produk (buka di tab baru)"><i class="fas fa-search"></i> Cari No. KBLI <i class="fas fa-arrow-up-right-from-square side-ext" aria-hidden="true"></i></a>
           <a class="side-link" href="https://cari-rpu-rpa.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Cari RPU dan RPH Nasional (buka di tab baru)"><i class="fas fa-search"></i> Cari RPU &amp; RPA <i class="fas fa-arrow-up-right-from-square side-ext" aria-hidden="true"></i></a>
           <!-- ★★★ BARU 1 (selesai) ★★★ -->
-          <a class="side-link" href="https://wa.me/6281386108624?text=Halo%20Admin%20LP3H%20Darussunah,%20saya%20P3H%20ingin%20berkonsultasi..." target="_blank" rel="noopener noreferrer"><i class="fas fa-headset"></i> Help Desk</a>
         </div>
       </div>
 
@@ -85,7 +84,6 @@ content="Tutor P3H Darussunah">
         </button>
         <div class="side-group-items">
           <button class="side-link" data-tab="generator" onclick="showTab('generator')" role="tab"><i class="fas fa-at"></i> Generator Email</button>
-          <button class="side-link" data-tab="kbli" onclick="showTab('kbli')" role="tab"><i class="fas fa-table"></i> Tabel KBLI</button>
           <button class="side-link" data-tab="troubleshoot" onclick="showTab('troubleshoot')" role="tab"><i class="fas fa-tools"></i> Troubleshooting</button>
         </div>
       </div>
@@ -115,7 +113,45 @@ content="Tutor P3H Darussunah">
       <i class="fas fa-search" aria-hidden="true"></i><span>Cari menu, dokumen, atau informasi...</span>
     </button>
     <div class="topbar-actions">
-      <button class="topbar-icon-btn" aria-label="Notifikasi" onclick="toggleNotif()"><i class="fas fa-bell"></i><span class="notif-dot"></span></button>
+      <div class="notif-wrap">
+        <button type="button" class="topbar-icon-btn" id="notifBtn" aria-label="Notifikasi" aria-expanded="false" aria-controls="notifDropdown" onclick="toggleNotif(event)">
+          <i class="fas fa-bell"></i><span class="notif-dot" id="notifDot"></span>
+        </button>
+        <div class="notif-dropdown" id="notifDropdown" role="region" aria-label="Daftar notifikasi">
+          <div class="notif-head">
+            <strong>Info &amp; Pembaruan Portal</strong>
+            <span class="notif-badge">Baru</span>
+          </div>
+          <button type="button" class="notif-item" onclick="showTab('persuasi');closeNotif()">
+            <i class="fas fa-handshake"></i>
+            <div>
+              <strong>Teknik Persuasi Interaktif</strong>
+              <span>3 infografis HD baru (Strategi, Keberatan, &amp; Sudah Halal).</span>
+            </div>
+          </button>
+          <button type="button" class="notif-item" onclick="showTab('dialog');closeNotif()">
+            <i class="fas fa-comments"></i>
+            <div>
+              <strong>Dialog Lapangan Interaktif</strong>
+              <span>4 infografis dialog P3H siap dipelajari di HP &amp; laptop.</span>
+            </div>
+          </button>
+          <a class="notif-item" href="https://lp3h-darussunah-cari-produk.workspace-340491.chatgpt.site/" target="_blank" rel="noopener noreferrer" onclick="closeNotif()">
+            <i class="fas fa-search"></i>
+            <div>
+              <strong>Cari No. KBLI Terbaru</strong>
+              <span>Acuan Kepka BPJPH 146/2025 versi pencarian cepat baru.</span>
+            </div>
+          </a>
+          <a class="notif-item" href="https://cari-rpu-rpa.netlify.app/" target="_blank" rel="noopener noreferrer" onclick="closeNotif()">
+            <i class="fas fa-store"></i>
+            <div>
+              <strong>Cari RPU &amp; RPA Nasional</strong>
+              <span>Cek data RPU/RPA bersertifikat halal lebih cepat.</span>
+            </div>
+          </a>
+        </div>
+      </div>
       <div class="profile-chip" onclick="toggleProfile(event)">
         <div class="profile-avatar"><i class="fas fa-user"></i></div>
         <span>P3H DSN</span>
@@ -220,7 +256,7 @@ content="Tutor P3H Darussunah">
     <div class="dash-stat-card">
       <div class="dash-stat-icon"><i class="fas fa-book-open"></i></div>
       <div>
-        <div class="dash-stat-num">15</div> <!-- ★ diubah dari 13: +2 tautan sidebar baru -->
+        <div class="dash-stat-num">13</div> <!-- 11 tools internal + 2 tools eksternal aktif (KBLI lama & Help Desk duplikat dihapus) -->
         <div class="dash-stat-lbl">Menu &amp; Tools Aktif</div>
       </div>
     </div>
@@ -355,10 +391,15 @@ content="Tutor P3H Darussunah">
       <i class="fas fa-chevron-right qc-chevron"></i>
       <span>Troubleshooting</span>
     </a>
-    <a onclick="showTab('kbli')" class="qc-card">
-      <div class="qc-icon" style="background:#1B3A6B;"><i class="fas fa-table"></i></div>
-      <i class="fas fa-chevron-right qc-chevron"></i>
-      <span>Tabel KBLI</span>
+    <a href="https://lp3h-darussunah-cari-produk.workspace-340491.chatgpt.site/" target="_blank" rel="noopener noreferrer" class="qc-card" aria-label="Cari No. KBLI (buka di tab baru)">
+      <div class="qc-icon" style="background:#1B3A6B;"><i class="fas fa-search"></i></div>
+      <i class="fas fa-arrow-up-right-from-square qc-chevron" aria-hidden="true"></i>
+      <span>Cari No. KBLI</span>
+    </a>
+    <a href="https://cari-rpu-rpa.netlify.app/" target="_blank" rel="noopener noreferrer" class="qc-card" aria-label="Cari RPU dan RPA (buka di tab baru)">
+      <div class="qc-icon" style="background:#0f766e;"><i class="fas fa-store"></i></div>
+      <i class="fas fa-arrow-up-right-from-square qc-chevron" aria-hidden="true"></i>
+      <span>Cari RPU &amp; RPA</span>
     </a>
   </div>
 
@@ -375,14 +416,14 @@ content="Tutor P3H Darussunah">
       </div>
       <span class="news-tag" style="background:#fee2e2;color:#b91c1c;">Regulasi</span>
     </div>
-    <div class="news-item" onclick="showTab('kbli')">
+    <a class="news-item news-item-link" href="https://lp3h-darussunah-cari-produk.workspace-340491.chatgpt.site/" target="_blank" rel="noopener noreferrer">
       <div class="news-icon" style="background:#1B3A6B;"><i class="fas fa-file-lines"></i></div>
       <div class="news-item-body">
         <h4>Acuan KBLI Diperbarui — SK Kepala BPJPH No. 146/2025</h4>
-        <p>Padanan KBLI dengan jenis produk Self Declare kini mengacu pada Lampiran III Keputusan Kepala BPJPH Nomor 146 Tahun 2025.</p>
+        <p>Padanan KBLI dengan jenis produk Self Declare kini mengacu pada Lampiran III Keputusan Kepala BPJPH Nomor 146 Tahun 2025. Klik untuk buka alat Cari No. KBLI terbaru.</p>
       </div>
-      <span class="news-tag" style="background:#e9eef7;color:#1B3A6B;">Referensi</span>
-    </div>
+      <span class="news-tag" style="background:#e9eef7;color:#1B3A6B;">Referensi ↗</span>
+    </a>
     <div class="news-item" onclick="showTab('sihalal')">
       <div class="news-icon" style="background:#16a34a;"><i class="fas fa-list-ol"></i></div>
       <div class="news-item-body">
@@ -560,454 +601,227 @@ content="Tutor P3H Darussunah">
 
 </div><!-- /galeri -->
 
-<!-- ─────────────── TAB DIALOG ─────────────── -->
+<!-- ─────────────── TAB DIALOG (INTERAKTIF VISUAL) ─────────────── -->
 <div id="tab-dialog" class="tab-content">
 
   <div class="page-heading">
-    <h2>Dialog Lapangan</h2>
-    <p>Contoh naskah dialog persuasif yang terbukti efektif saat berinteraksi dengan Pelaku Usaha (PU).</p>
+    <h2>Dialog Lapangan Interaktif</h2>
+    <p>Pelajari 4 skenario percakapan lapangan P3H dalam format infografis visual. Klik kartu mana saja untuk membaca detail dialog secara proporsional &amp; bisa di-zoom.</p>
   </div>
 
-  <!-- SKENARIO 1 -->
-  <div class="card">
-    <span class="scenario-badge"><i class="fas fa-utensils"></i> Skenario 1: Warung Makan / Pedagang Makanan</span>
-    <div class="card-title"><i class="fas fa-table"></i> Dialog Pendekatan Warung Makan — P3H Tahap demi Tahap</div>
-    <div style="overflow-x:auto;">
-      <table class="dialog-table">
-        <thead>
-          <tr>
-            <th style="width:18%;">Giliran</th>
-            <th style="width:30%;">Peran</th>
-            <th style="width:52%;">Ucapan / Dialog</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>1</td>
-            <td><span class="role-p3h"><i class="fas fa-user-tie"></i> P3H</span></td>
-            <td>"Assalamu'alaikum, Pak/Bu. Maaf mengganggu sebentar. Saya dari <strong>LP3H Darussunah</strong>, lembaga resmi yang bekerja sama dengan Kementerian Agama dan sekarang menjadi BPJPH untuk program Sertifikasi Halal Gratis. Boleh saya tanya sebentar?"</td>
-          </tr>
-          <tr>
-            <td>2</td>
-            <td><span class="role-pdg"><i class="fas fa-store"></i> Pedagang</span></td>
-            <td>"Boleh, tapi saya lagi sibuk nih..."</td>
-          </tr>
-          <tr>
-            <td>3</td>
-            <td><span class="role-p3h"><i class="fas fa-user-tie"></i> P3H</span></td>
-            <td>"Tenang Pak/Bu, ini cuma 5 menit. Saya mau kasih info bagus untuk usaha Bapak/Ibu. Sekarang pemerintah ada program <strong>Sertifikasi Halal GRATIS</strong> — tidak dipungut biaya sepeser pun. Nama programnya SEHATI. Usaha Bapak/Ibu ini sangat memenuhi syarat!"</td>
-          </tr>
-          <tr>
-            <td>4</td>
-            <td><span class="role-pdg"><i class="fas fa-store"></i> Pedagang</span></td>
-            <td>"Gratis? Serius? Biasanya kan ada biayanya."</td>
-          </tr>
-          <tr>
-            <td>5</td>
-            <td><span class="role-p3h"><i class="fas fa-user-tie"></i> P3H</span></td>
-            <td>"Betul, 100% gratis, didanai APBN. Ini surat resmi dari BPJPH bisa saya tunjukkan. Saya tugasnya membantu Bapak/Ibu mengurus semua dokumennya sampai sertifikat terbit. Syaratnya cuma <strong>KTP dan NIB</strong>. Kalau belum punya NIB, kita bikinkan juga gratis lewat sistem OSS."</td>
-          </tr>
-          <tr>
-            <td>6</td>
-            <td><span class="role-pdg"><i class="fas fa-store"></i> Pedagang</span></td>
-            <td>"Wah, kalau gratis sih mau. Tapi prosesnya lama nggak?"</td>
-          </tr>
-          <tr>
-            <td>7</td>
-            <td><span class="role-p3h"><i class="fas fa-user-tie"></i> P3H</span></td>
-            <td>"Rata-rata <strong>3–21 hari kerja</strong> Pak/Bu. Saya yang urus semuanya. Bapak/Ibu tinggal jualan seperti biasa. Gimana, mau kita mulai sekarang? Boleh saya pinjam KTP-nya sebentar — Bapak/Ibu pegang, saya foto di depan mata Bapak/Ibu. Data langsung masuk ke sistem SIHALAL Kemenag, aman."</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="tip-box">
-      <i class="fas fa-lightbulb"></i>
-      <div class="tip-text"><strong>Tips Kunci:</strong> Sebutkan "GRATIS" dan "DIURUS SAMPAI TERBIT" di awal pembicaraan. Tunjukkan surat tugas resmi untuk membangun kepercayaan. Jangan minta KTP di langkah pertama.</div>
-    </div>
-  </div>
-
-  <!-- SKENARIO 2 -->
-  <div class="card">
-    <span class="scenario-badge"><i class="fas fa-soap"></i> Skenario 2: Pelaku Usaha dengan pemilik Warung Tegal (Warteg)</span>
-    <div class="card-title"><i class="fas fa-table"></i> Dialog Skenario dengan Pelaku Usaha Warung Tegal (Warteg)</div>
-
-    <div class="info-box">
-      <i class="fas fa-circle-info"></i>
-      <p>Skenario ini cocok untuk usaha warung Tegal.</p>
-    </div>
-
-    <div style="overflow-x:auto;">
-      <table class="dialog-table">
-        <thead>
-          <tr>
-            <th style="width:22%;">Tahapan</th>
-            <th style="width:48%;">Dialog (Naskah)</th>
-            <th style="width:30%;">Tips &amp; Trik</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>1. Pembuka<br><small style="color:var(--emerald);font-weight:600;">(Perkenalan)</small></strong></td>
-            <td>
-              <span class="role-p3h"><i class="fas fa-user-tie"></i> P3H:</span>
-              "Selamat pagi Bu, maaf mengganggu. Saya [Nama] dari LP3H Darussunah, program pendampingan halal pemerintah. Usaha Warteg Ibu sudah lama berdiri ya? Wah, pelanggannya ramai."<br><br>
-              <span class="role-pdg"><i class="fas fa-store"></i> Pedagang:</span>
-              "Iya, sudah 5 tahun. Ada perlu apa ya?"
-            </td>
-            <td>
-              <div class="tip-box" style="margin:0;">
-                <i class="fas fa-smile"></i>
-                <div class="tip-text">Mulai dengan <strong>pujian tulus</strong> tentang usahanya. Gunakan nama sendiri agar terasa personal &amp; profesional.</div>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td><strong>2. Edukasi<br><small style="color:var(--emerald);font-weight:600;">(Program SEHATI)</small></strong></td>
-            <td>
-              <span class="role-p3h"><i class="fas fa-user-tie"></i> P3H:</span>
-              "Gini Bu, saya mau info yang bermanfaat untuk usaha Ibu. Ke depan,  warung/kedai makanan <strong>wajib punya logo Halal BPJPH</strong> — termasuk menu menu masakan. Nah, sekarang masih bisa daftar <strong>mumpung GRATIS</strong> melalui program SEHATI."
-            </td>
-            <td>
-              <div class="tip-box" style="margin:0;">
-                <i class="fas fa-exclamation-triangle"></i>
-                <div class="tip-text">Tekankan aspek <strong>kewajiban hukum ke depan</strong> sebagai motivasi. Ini sangat efektif untuk pelaku usaha yang rasional.</div>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td><strong>3. Eksekusi<br><small style="color:var(--emerald);font-weight:600;">(Ambil Data)</small></strong></td>
-            <td>
-              <span class="role-pdg"><i class="fas fa-store"></i> Pedagang:</span>
-              "Syaratnya apa saja?"<br><br>
-              <span class="role-p3h"><i class="fas fa-user-tie"></i> P3H:</span>
-              "Cuma butuh <strong>KTP dan NIB</strong>. Kalau belum punya NIB, dibuatkan gratis juga. Prosesnya saya yang handle, Ibu tinggal kasih No. NIK saya fotoin KTP nya. Selesai!"
-            </td>
-            <td>
-              <div class="tip-box" style="margin:0;">
-                <i class="fas fa-gift"></i>
-                <div class="tip-text">Dua gratis sekaligus (NIB + Sertifikat Halal) = nilai tambah luar biasa yang sulit ditolak.</div>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="tip-box">
-      <i class="fas fa-info-circle"></i>
-      <div class="tip-text">
-        <strong>Perhatian:</strong> Untuk bahan dari pasar tradisional, pastikan P3H memahami ketentuan <strong>rantai pasokan halal</strong> sebelum menjelaskan kepada pelaku usaha. Jangan memberikan informasi yang tidak akurat tentang status kehalalan bahan.
+  <!-- Progress Belajar P3H -->
+  <div class="dialog-progress-card" role="region" aria-label="Progres belajar dialog lapangan">
+    <div class="dialog-progress-top">
+      <div>
+        <span class="dialog-progress-label"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Progres Belajar Dialog Lapangan</span>
+        <strong id="dialogProgressText">0 dari 4 sesi dipahami</strong>
       </div>
+      <span class="dialog-progress-badge" id="dialogProgressBadge">Mulai Belajar</span>
+    </div>
+    <div class="dialog-progress-track" aria-hidden="true">
+      <div class="dialog-progress-fill" id="dialogProgressFill" style="width:0%"></div>
     </div>
   </div>
 
-  <!-- SKENARIO 3 -->
-  <div class="card">
-    <span class="scenario-badge"><i class="fas fa-bread-slice"></i> Skenario 3: Pendekatan Mendalam — Pedagang Roti Bakar (Malam Hari)</span>
-    <div class="card-title"><i class="fas fa-table"></i> Dialog 4 Tahap — P3H di Lapangan</div>
-    <div style="overflow-x:auto;">
-      <table class="dialog-table">
-        <thead>
-          <tr>
-            <th style="width:22%;">Tahapan</th>
-            <th style="width:48%;">Dialog (Naskah)</th>
-            <th style="width:30%;">Tips &amp; Trik</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>1. Pembukaan<br><small style="color:var(--emerald);font-weight:600;">(Ice Breaking)</small></strong></td>
-            <td>
-              <span class="role-p3h"><i class="fas fa-user-tie"></i> P3H:</span>
-              "Malam, Mang! Wah, laris manis ya roti bakarnya. Wanginya sampai ke ujung jalan nih!"<br><br>
-              <span class="role-pdg"><i class="fas fa-store"></i> Pedagang:</span>
-              "Alhamdulillah, Mas. Mau pesan apa?"
-            </td>
-            <td>
-              <div class="tip-box" style="margin:0;">
-                <i class="fas fa-smile"></i>
-                <div class="tip-text">Gunakan <strong>senyum tulus</strong>. Puji produknya (bau/ramainya) agar pedagang merasa dihargai sebelum bicara bisnis.</div>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td><strong>2. Membangun<br><small style="color:var(--emerald);font-weight:600;">Kepercayaan</small></strong></td>
-            <td>
-              <span class="role-p3h"><i class="fas fa-user-tie"></i> P3H:</span>
-              "Boleh Mang, pesan satu yang coklat keju. Oh iya Mang, jualan sudah lama di sini? Roti bakarnya kelihatannya premium banget, sudah ada Sertifikat Halal-nya belum Mang biar pelanggannya makin yakin?"
-            </td>
-            <td>
-              <div class="tip-box" style="margin:0;">
-                <i class="fas fa-shopping-bag"></i>
-                <div class="tip-text"><strong>Pesan produknya dulu</strong> (membeli). Masukkan pertanyaan Halal sebagai saran peningkatan usaha, bukan tuntutan.</div>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td><strong>3. Penjelasan<br><small style="color:var(--emerald);font-weight:600;">Program Gratis</small></strong></td>
-            <td>
-              <span class="role-pdg"><i class="fas fa-store"></i> Pedagang:</span>
-              "Waduh belum ada Mas, ribet nggak sih itu?"<br><br>
-              <span class="role-p3h"><i class="fas fa-user-tie"></i> P3H:</span>
-              "Nah, justru itu Mang, saya dari <strong>LP3H Darussunah</strong>. Kebetulan sekarang pemerintah ada program <strong>Gratis (SEHATI)</strong>. Saya tugasnya bantu urusin semuanya sampai terbit. Amang tinggal jualan saja, biar saya yang bantu urus administrasinya."
-            </td>
-            <td>
-              <div class="tip-box" style="margin:0;">
-                <i class="fas fa-star"></i>
-                <div class="tip-text">Tekankan kata <strong>GRATIS</strong> dan <strong>DIBANTU SAMPAI TERBIT</strong>. Hilangkan rasa takut 'Ribet' dengan kalimat jaminan penuh.</div>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td><strong>4. Meminta<br><small style="color:var(--emerald);font-weight:600;">Data KTP/NIK</small></strong></td>
-            <td>
-              <span class="role-p3h"><i class="fas fa-user-tie"></i> P3H:</span>
-              "Gimana Mang, mau saya bantu mumpung kuotanya ada? Saya pinjam KTP-nya sebentar ya Mang buat saya foto/input ke sistem SIHALAL Kemenag sekarang. <strong>KTP-nya Amang pegang saja</strong>, saya foto di depan mata Amang biar aman."
-            </td>
-            <td>
-              <div class="tip-box" style="margin:0;">
-                <i class="fas fa-id-card"></i>
-                <div class="tip-text"><strong>KTP tetap dipegang pemilik.</strong> Beritahu bahwa data langsung masuk ke sistem resmi SIHALAL Kemenag, bukan disimpan P3H.</div>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="tip-box">
-      <i class="fas fa-lightbulb"></i>
-      <div class="tip-text">
-        <strong>Motto Lapangan:</strong> "Mendampingi dengan Hati, Menuju Sertifikasi Halal yang Berkah." — Petugas wajib menggunakan <strong>kemeja rapi &amp; ID Card resmi LP3H Darussunah</strong> saat setiap kunjungan lapangan.
+  <!-- Grid 4 Kartu Infografis Dialog -->
+  <div class="dialog-grid" id="dialogGrid">
+
+    <article class="dialog-card" data-dialog-idx="0" onclick="openDialogModal(0)" role="button" tabindex="0" aria-label="Buka Infografis Sesi 1: Cara Menyapa Pelaku Usaha">
+      <div class="dialog-thumb">
+        <img src="images/dialog/sesi-1-menyapa-hd.jpg?v=2027.4" alt="Infografis Sesi 1: Cara Menyapa Pelaku Usaha" loading="lazy" decoding="async">
+        <span class="dialog-sesi-pill">Sesi 1</span>
+        <span class="dialog-done-pill" id="dialogDonePill-0" hidden><i class="fas fa-check-circle" aria-hidden="true"></i> Dipahami</span>
+        <div class="dialog-thumb-hover" aria-hidden="true">
+          <span><i class="fas fa-magnifying-glass-plus"></i> Klik untuk perbesar</span>
+        </div>
       </div>
-    </div>
+      <div class="dialog-card-body">
+        <div class="dialog-meta-row">
+          <span><i class="fas fa-utensils" aria-hidden="true"></i> Warung / Pedagang</span>
+          <span><i class="far fa-clock" aria-hidden="true"></i> 1 menit</span>
+        </div>
+        <h3>Cara Menyapa Pelaku Usaha</h3>
+        <p>7 giliran percakapan pembuka menawarkan SEHATI gratis, meyakinkan pedagang sibuk, hingga 3 kunci sukses lapangan.</p>
+        <div class="dialog-card-footer">
+          <span class="dialog-cta">Baca Infografis <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+        </div>
+      </div>
+    </article>
+
+    <article class="dialog-card" data-dialog-idx="1" onclick="openDialogModal(1)" role="button" tabindex="0" aria-label="Buka Infografis Sesi 2: Mendampingi Warteg">
+      <div class="dialog-thumb">
+        <img src="images/dialog/sesi-2-warteg-hd.jpg?v=2027.4" alt="Infografis Sesi 2: Mendampingi Warteg" loading="lazy" decoding="async">
+        <span class="dialog-sesi-pill">Sesi 2</span>
+        <span class="dialog-done-pill" id="dialogDonePill-1" hidden><i class="fas fa-check-circle" aria-hidden="true"></i> Dipahami</span>
+        <div class="dialog-thumb-hover" aria-hidden="true">
+          <span><i class="fas fa-magnifying-glass-plus"></i> Klik untuk perbesar</span>
+        </div>
+      </div>
+      <div class="dialog-card-body">
+        <div class="dialog-meta-row">
+          <span><i class="fas fa-store" aria-hidden="true"></i> Pemilik Warteg</span>
+          <span><i class="far fa-clock" aria-hidden="true"></i> 1 menit</span>
+        </div>
+        <h3>Mendampingi Warteg</h3>
+        <p>3 tahap praktis: pembuka hangat, edukasi wajib halal &amp; program SEHATI gratis, lalu eksekusi ambil data KTP &amp; NIB.</p>
+        <div class="dialog-card-footer">
+          <span class="dialog-cta">Baca Infografis <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+        </div>
+      </div>
+    </article>
+
+    <article class="dialog-card" data-dialog-idx="2" onclick="openDialogModal(2)" role="button" tabindex="0" aria-label="Buka Infografis Sesi 3: Ngobrol di Lapak Roti Bakar">
+      <div class="dialog-thumb">
+        <img src="images/dialog/sesi-3-roti-bakar-hd.jpg?v=2027.4" alt="Infografis Sesi 3: Ngobrol di Lapak Roti Bakar" loading="lazy" decoding="async">
+        <span class="dialog-sesi-pill">Sesi 3</span>
+        <span class="dialog-done-pill" id="dialogDonePill-2" hidden><i class="fas fa-check-circle" aria-hidden="true"></i> Dipahami</span>
+        <div class="dialog-thumb-hover" aria-hidden="true">
+          <span><i class="fas fa-magnifying-glass-plus"></i> Klik untuk perbesar</span>
+        </div>
+      </div>
+      <div class="dialog-card-body">
+        <div class="dialog-meta-row">
+          <span><i class="fas fa-bread-slice" aria-hidden="true"></i> Lapak Malam</span>
+          <span><i class="far fa-clock" aria-hidden="true"></i> 1 menit</span>
+        </div>
+        <h3>Ngobrol di Lapak Roti Bakar</h3>
+        <p>Mulai sebagai pembeli untuk mencairkan suasana, bangun kepercayaan, jelaskan SEHATI gratis, lalu foto KTP dengan aman.</p>
+        <div class="dialog-card-footer">
+          <span class="dialog-cta">Baca Infografis <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+        </div>
+      </div>
+    </article>
+
+    <article class="dialog-card" data-dialog-idx="3" onclick="openDialogModal(3)" role="button" tabindex="0" aria-label="Buka Infografis Sesi 4: Minta KTP dengan Benar">
+      <div class="dialog-thumb">
+        <img src="images/dialog/sesi-4-minta-ktp-hd.jpg?v=2027.4" alt="Infografis Sesi 4: Minta KTP dengan Benar" loading="lazy" decoding="async">
+        <span class="dialog-sesi-pill">Sesi 4</span>
+        <span class="dialog-done-pill" id="dialogDonePill-3" hidden><i class="fas fa-check-circle" aria-hidden="true"></i> Dipahami</span>
+        <div class="dialog-thumb-hover" aria-hidden="true">
+          <span><i class="fas fa-magnifying-glass-plus"></i> Klik untuk perbesar</span>
+        </div>
+      </div>
+      <div class="dialog-card-body">
+        <div class="dialog-meta-row">
+          <span><i class="fas fa-id-card" aria-hidden="true"></i> Keamanan Data</span>
+          <span><i class="far fa-clock" aria-hidden="true"></i> 1 menit</span>
+        </div>
+        <h3>Minta KTP dengan Benar</h3>
+        <p>Tunjukkan ID Card &amp; surat tugas dulu, pakai analogi SIM/STNK untuk keamanan data, dan pastikan KTP tetap di tangan pedagang.</p>
+        <div class="dialog-card-footer">
+          <span class="dialog-cta">Baca Infografis <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+        </div>
+      </div>
+    </article>
+
   </div>
 
-  <!-- SKENARIO 4 -->
-  <div class="card">
-    <span class="scenario-badge" style="background:var(--gold-light);border-color:#f0c080;color:var(--gold-dark);">
-      <i class="fas fa-id-badge"></i> Skenario 4: Teknik Pengambilan Data — Membangun Kredibilitas P3H
-    </span>
-    <div class="info-box" style="background:#fff3cd;border-color:#f0c080;">
-      <i class="fas fa-exclamation-triangle" style="color:var(--gold-dark);"></i>
-      <p style="color:var(--gold-dark);"><strong>JANGAN MINTA KTP DI AWAL!</strong> Tunjukkan Identitas P3H terlebih dahulu, baru proses pengambilan data dimulai.</p>
-    </div>
-    <div style="overflow-x:auto;">
-      <table class="dialog-table">
-        <thead>
-          <tr>
-            <th style="width:22%;">Strategi</th>
-            <th style="width:48%;">Dialog Naskah (Lakukan dengan Senyum)</th>
-            <th style="width:30%;">Mengapa Ini Penting?</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>1. Bangun<br><small style="color:var(--emerald);font-weight:600;">Kredibilitas</small></strong></td>
-            <td>
-              <span class="role-p3h"><i class="fas fa-user-tie"></i> P3H:</span>
-              "Tenang Mang, saya bukan petugas liar. Ini <strong>ID Card resmi saya dari LP3H Darussunah</strong> dan ini surat tugas saya. Nama saya [Nama], bisa dicek fotonya pas ya Mang dengan muka saya? Hehe."<br><br>
-              <span class="role-p3h"><i class="fas fa-user-tie"></i> P3H:</span>
-              "Untuk daftar di sistem SIHALAL Kemenag, syaratnya memang harus input NIK KTP. Supaya Amang yakin, <strong>KTP-nya Amang pegang saja</strong>, biar saya yang foto atau ketik di depan mata Amang langsung."
-            </td>
-            <td>
-              <div class="tip-box" style="margin:0;">
-                <i class="fas fa-shield-halved"></i>
-                <div class="tip-text">Menghilangkan rasa takut disalahgunakan (seperti pinjol). Menunjukkan <strong>transparansi penuh</strong> sejak awal.</div>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td><strong>2. Edukasi<br><small style="color:var(--emerald);font-weight:600;">Keamanan Data</small></strong></td>
-            <td>
-              <span class="role-p3h"><i class="fas fa-user-tie"></i> P3H:</span>
-              "Kenapa butuh KTP Pak? Karena Sertifikat Halal ini terbit atas nama Bapak sebagai pemilik. Ibarat bikin <strong>SIM atau STNK</strong>, datanya harus sesuai KTP supaya sah hukum."<br><br>
-              <span class="role-p3h"><i class="fas fa-user-tie"></i> P3H:</span>
-              "Data Bapak aman, langsung ke database <strong>BPJPH Kemenag</strong>. Saya hanya perantara bantu inputkan mumpung gratis. Bapak boleh dampingi saya pas lagi input sekarang juga."
-            </td>
-            <td>
-              <div class="tip-box" style="margin:0;">
-                <i class="fas fa-car"></i>
-                <div class="tip-text">Gunakan analogi <strong>SIM/STNK</strong> yang mudah dipahami pedagang kecil agar kebutuhan KTP terasa wajar dan logis.</div>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td><strong>3. Eksekusi<br><small style="color:var(--emerald);font-weight:600;">Halus &amp; Tepat</small></strong></td>
-            <td>
-              <span class="role-p3h"><i class="fas fa-user-tie"></i> P3H:</span>
-              "Gimana Mang, sudah siap kita daftarkan roti bakarnya agar punya logo Halal resmi?"<br><br>
-              <span class="role-pdg"><i class="fas fa-store"></i> Pedagang:</span>
-              "Boleh deh, apa aja syaratnya?"<br><br>
-              <span class="role-p3h"><i class="fas fa-user-tie"></i> P3H:</span>
-              "Cuma butuh <strong>KTP sama NIB, kalau gak ada NIB dibuatkan GRATIS JUGA</strong>. Boleh saya pinjam KTP-nya sebentar Mang buat saya foto? Hanya untuk syarat aplikasi saja, setelah difoto langsung saya balikin ke tangan Amang. Aman, Mang!"
-            </td>
-            <td>
-              <div class="tip-box" style="margin:0;">
-                <i class="fas fa-gift"></i>
-                <div class="tip-text">Langsung tawarkan <strong>bantuan NIB gratis</strong> jika belum punya. Dua gratis sekaligus (NIB + Halal) = nilai tambah yang meyakinkan.</div>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="tip-box">
-      <i class="fas fa-id-card"></i>
-      <div class="tip-text">
-        <strong>Ingat Selalu:</strong> "Data Aman, Berkah Menanti." — Tidak ada alasan P3H menyimpan foto KTP di HP pribadi lebih dari yang dibutuhkan. Data langsung diinput ke sistem, selesai.
-      </div>
+  <div class="tip-box" style="margin-top:20px;">
+    <i class="fas fa-lightbulb"></i>
+    <div class="tip-text">
+      <strong>Motto Lapangan LP3H Darussunah:</strong> "Mendampingi dengan Hati, Menuju Sertifikasi Halal yang Berkah." — Selalu kenakan PDH/kemeja rapi, ID Card resmi, dan Surat Tugas di setiap kunjungan lapangan.
     </div>
   </div>
 
 </div><!-- /dialog -->
 
-<!-- ─────────────── TAB PERSUASI ─────────────── -->
+<!-- ─────────────── TAB PERSUASI (INTERAKTIF VISUAL) ─────────────── -->
 <div id="tab-persuasi" class="tab-content">
 
   <div class="page-heading">
     <h2>Teknik Persuasi Lapangan</h2>
-    <p>Strategi efektif menghadapi keraguan dan penolakan dari pelaku usaha.</p>
+    <p>Pelajari strategi membangun kepercayaan, menjawab keberatan umum, hingga menghadapi keraguan pedagang dalam 3 infografis visual HD. Klik kartu untuk membaca secara proporsional &amp; zoom.</p>
   </div>
 
-  <div class="info-box">
-    <i class="fas fa-circle-info"></i>
-    <p>Keberhasilan pendampingan dimulai dari <strong>kepercayaan</strong>. Bangun rapport terlebih dahulu sebelum masuk ke penjelasan teknis sertifikasi.</p>
-  </div>
-
-  <div class="strategy-grid">
-    <div class="strategy-card">
-      <div class="s-icon"><i class="fas fa-ear-listen"></i></div>
-      <h3>Dengarkan Aktif</h3>
-      <p>Biarkan pelaku usaha selesai bicara sebelum merespons. Tunjukkan empati dengan mengangguk dan mengulang poin kekhawatiran mereka.</p>
-    </div>
-    <div class="strategy-card">
-      <div class="s-icon"><i class="fas fa-chart-line"></i></div>
-      <h3>Tunjukkan Manfaat Nyata</h3>
-      <p>Gunakan contoh pedagang di sekitar mereka yang sudah bersertifikat halal dan merasakan peningkatan pelanggan.</p>
-    </div>
-    <div class="strategy-card">
-      <div class="s-icon"><i class="fas fa-shield-halved"></i></div>
-      <h3>Berikan Jaminan</h3>
-      <p>Tegaskan bahwa proses sepenuhnya gratis, tidak ada biaya tersembunyi, dan P3H hadir untuk membantu, bukan menghakimi.</p>
-    </div>
-    <div class="strategy-card">
-      <div class="s-icon"><i class="fas fa-rocket"></i></div>
-      <h3>Mulai dari Hal Kecil</h3>
-      <p>Ajak pelaku usaha melakukan satu langkah konkret saat itu juga: foto KTP, ambil nomor HP, atau install aplikasi OSS.</p>
-    </div>
-    <div class="strategy-card">
-      <div class="s-icon"><i class="fas fa-people-group"></i></div>
-      <h3>Bukti Sosial</h3>
-      <p>Sebutkan jumlah UMKM di daerah tersebut yang sudah berhasil mendapatkan sertifikat halal melalui program yang sama.</p>
-    </div>
-    <div class="strategy-card">
-      <div class="s-icon"><i class="fas fa-clock"></i></div>
-      <h3>Urgensi Positif</h3>
-      <p>Sampaikan bahwa program SEHATI memiliki kuota terbatas setiap tahun, sehingga mendaftar lebih awal lebih baik.</p>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-title"><i class="fas fa-comment-slash"></i> Jawaban Atas Keberatan Umum</div>
-    <div style="overflow-x:auto;">
-      <table class="objection-table">
-        <thead>
-          <tr>
-            <th><i class="fas fa-triangle-exclamation"></i> Keberatan Pelaku Usaha</th>
-            <th><i class="fas fa-check-circle"></i> Respons P3H yang Efektif</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>"Saya tidak punya waktu, sibuk jualan."</td>
-            <td>Prosesnya fleksibel, bisa dilakukan sambil Bapak/Ibu berjualan. Saya yang urus sebagian besar dokumennya, cukup 15 menit dari waktu Bapak/Ibu.</td>
-          </tr>
-          <tr>
-            <td>"Pasti ada biayanya nanti."</td>
-            <td>Program SEHATI 100% gratis, didanai pemerintah. Ada surat resmi dari BPJPH yang bisa saya tunjukkan sebagai bukti.</td>
-          </tr>
-          <tr>
-            <td>"Usaha saya terlalu kecil."</td>
-            <td>Justru program ini dirancang khusus untuk usaha kecil dan mikro seperti Bapak/Ibu. Tidak ada batas minimum omzet.</td>
-          </tr>
-          <tr>
-            <td>"Nanti dipersulit atau lama prosesnya."</td>
-            <td>Bersama LP3H Darussunah, kami dampingi penuh. Rata-rata waktu proses 3–21 hari kerja tergantung kelengkapan dokumen.</td>
-          </tr>
-          <tr>
-            <td>"Saya sudah tua, tidak paham teknologi."</td>
-            <td>Tidak perlu khawatir Bu/Pak, saya yang bantu operasikan sistemnya. Bapak/Ibu hanya perlu tanda tangan dan ceritakan bahan-bahan yang dipakai.</td>
-          </tr>
-          <tr>
-            <td>"Produk saya sudah dikenal halal tanpa sertifikat."</td>
-            <td>Kepercayaan pelanggan sangat bagus! Sertifikat halal resmi akan memperkuat keyakinan itu secara hukum, terutama jika ingin masuk ke minimarket atau platform online.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="tip-box">
-      <i class="fas fa-lightbulb"></i>
-      <div class="tip-text">
-        <strong>Prinsip Emas P3H:</strong> Jangan pernah memaksa atau memanipulasi. Tugas P3H adalah <strong>mengedukasi dan memfasilitasi</strong>, bukan mencapai target angka. Pelaku usaha yang memahami manfaatnya sendiri yang akan paling konsisten menjaga kehalalan produknya.
+  <!-- Progress Belajar Teknik Persuasi -->
+  <div class="dialog-progress-card" role="region" aria-label="Progres belajar teknik persuasi">
+    <div class="dialog-progress-top">
+      <div>
+        <span class="dialog-progress-label"><i class="fas fa-award" aria-hidden="true"></i> Progres Belajar Teknik Persuasi</span>
+        <strong id="persuasiProgressText">0 dari 3 bagian dipahami (0%)</strong>
       </div>
+      <span class="dialog-progress-badge" id="persuasiProgressBadge">Mulai Belajar</span>
+    </div>
+    <div class="dialog-progress-track" aria-hidden="true">
+      <div class="dialog-progress-fill" id="persuasiProgressFill" style="width:0%"></div>
     </div>
   </div>
 
-  <!-- Skenario Sudah Halal Karena Muslim -->
-  <div class="card">
-    <span class="scenario-badge" style="background:var(--gold-light);border-color:#f0c080;color:var(--gold-dark);">
-      <i class="fas fa-comment-dots"></i> Skenario Dialog: Pedagang Merasa "Sudah Halal karena Muslim"
-    </span>
-    <div class="info-box">
-      <i class="fas fa-circle-info"></i>
-      <p>Gunakan pendekatan ini jika pedagang merasa tidak perlu sertifikat karena dia Muslim dan sudah yakin bahannya halal.</p>
-    </div>
-    <div style="overflow-x:auto;">
-      <table class="dialog-table">
-        <thead>
-          <tr>
-            <th style="width:20%;">Situasi</th>
-            <th style="width:50%;">Dialog Naskah (P3H vs Pedagang)</th>
-            <th style="width:30%;">Cara Menjawab</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Pedagang Ragu</strong></td>
-            <td>
-              <span class="role-pdg"><i class="fas fa-store"></i> Pedagang:</span>
-              "Mas, saya kan Muslim, bahan saya beli di pasar juga insyaallah halal. Perlu banget ya ada sertifikat resmi?"
-            </td>
-            <td>
-              <div class="tip-box" style="margin:0;">
-                <i class="fas fa-heart"></i>
-                <div class="tip-text"><strong>Hargai keyakinannya.</strong> Jangan membantah agamanya — jelaskan fungsi administrasinya, bukan aqidahnya.</div>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td><strong>Solusi P3H<br><small style="color:var(--emerald);font-weight:600;">(Respons Lengkap)</small></strong></td>
-            <td>
-              <span class="role-p3h"><i class="fas fa-user-tie"></i> P3H:</span>
-              "Betul Pak, saya yakin Bapak amanah. Tapi sertifikat ini fungsinya sebagai <strong>Bukti Resmi</strong> ke pembeli. Sekarang banyak pembeli yang lebih tenang kalau ada <strong>Logo Halal BPJPH</strong>."<br><br>
-              <span class="role-p3h"><i class="fas fa-user-tie"></i> P3H:</span>
-              "Apalagi ke depannya semua produk makanan wajib ada logonya Pak. Mumpung sekarang programnya <strong>Gratis (Nol Rupiah)</strong> loh, sayang kalau dilewatkan. Nanti kalau sudah berbayar, biayanya lumayan Pak."
-            </td>
-            <td>
-              <div class="tip-box" style="margin:0;">
-                <i class="fas fa-lightbulb"></i>
-                <div class="tip-text">Gunakan alasan <strong>"Mumpung Gratis"</strong> dan <strong>"Persiapan Aturan Wajib"</strong> untuk meyakinkan. Dua argumen ini sangat efektif!</div>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="tip-box">
-      <i class="fas fa-info-circle"></i>
-      <div class="tip-text">
-        <strong>Ingat:</strong> Tidak perlu berdebat soal kehalalan bahan — itu urusan aqidah. Fokus P3H adalah pada aspek <strong>legal, administratif, dan manfaat bisnis</strong> dari sertifikat halal resmi BPJPH.
+  <!-- Grid 3 Kartu Infografis Teknik Persuasi -->
+  <div class="dialog-grid persuasi-grid" id="persuasiGrid">
+
+    <article class="dialog-card" data-collection="persuasi" data-idx="0" onclick="openMediaModal('persuasi', 0)" role="button" tabindex="0" aria-label="Buka Infografis Bagian 1: 6 Strategi Persuasi Lapangan">
+      <div class="dialog-thumb">
+        <img src="images/persuasi/persuasi-1-strategi-hd.jpg?v=2027.4" alt="Infografis Bagian 1: 6 Strategi Persuasi Lapangan" loading="lazy" decoding="async">
+        <span class="dialog-sesi-pill">Bagian 1</span>
+        <span class="dialog-done-pill" id="persuasiDonePill-0" hidden><i class="fas fa-check-circle" aria-hidden="true"></i> Dipahami</span>
+        <div class="dialog-thumb-hover" aria-hidden="true">
+          <span><i class="fas fa-magnifying-glass-plus"></i> Klik untuk perbesar</span>
+        </div>
       </div>
+      <div class="dialog-card-body">
+        <div class="dialog-meta-row">
+          <span><i class="fas fa-handshake" aria-hidden="true"></i> Fondasi Rapport</span>
+          <span><i class="far fa-clock" aria-hidden="true"></i> 1 menit</span>
+        </div>
+        <h3>6 Strategi Persuasi Lapangan</h3>
+        <p>Dengarkan aktif, tunjukkan manfaat nyata, beri jaminan gratis, mulai dari langkah kecil, bukti sosial, dan urgensi positif.</p>
+        <div class="dialog-card-footer">
+          <span class="dialog-cta">Baca Infografis <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+        </div>
+      </div>
+    </article>
+
+    <article class="dialog-card" data-collection="persuasi" data-idx="1" onclick="openMediaModal('persuasi', 1)" role="button" tabindex="0" aria-label="Buka Infografis Bagian 2: Jawaban Atas Keberatan Umum">
+      <div class="dialog-thumb">
+        <img src="images/persuasi/persuasi-2-keberatan-hd.jpg?v=2027.4" alt="Infografis Bagian 2: Jawaban Atas Keberatan Umum" loading="lazy" decoding="async">
+        <span class="dialog-sesi-pill">Bagian 2</span>
+        <span class="dialog-done-pill" id="persuasiDonePill-1" hidden><i class="fas fa-check-circle" aria-hidden="true"></i> Dipahami</span>
+        <div class="dialog-thumb-hover" aria-hidden="true">
+          <span><i class="fas fa-magnifying-glass-plus"></i> Klik untuk perbesar</span>
+        </div>
+      </div>
+      <div class="dialog-card-body">
+        <div class="dialog-meta-row">
+          <span><i class="fas fa-comment-dots" aria-hidden="true"></i> 6 Keberatan Umum</span>
+          <span><i class="far fa-clock" aria-hidden="true"></i> 2 menit</span>
+        </div>
+        <h3>Jawaban Atas Keberatan Umum</h3>
+        <p>Respons empatik saat pedagang bilang sibuk, takut biaya, merasa usaha terlalu kecil, gaptek, atau khawatir ribet.</p>
+        <div class="dialog-card-footer">
+          <span class="dialog-cta">Baca Infografis <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+        </div>
+      </div>
+    </article>
+
+    <article class="dialog-card" data-collection="persuasi" data-idx="2" onclick="openMediaModal('persuasi', 2)" role="button" tabindex="0" aria-label="Buka Infografis Bagian 3: Menjawab Sudah Halal karena Muslim">
+      <div class="dialog-thumb">
+        <img src="images/persuasi/persuasi-3-sudah-halal-hd.jpg?v=2027.4" alt="Infografis Bagian 3: Menjawab Sudah Halal karena Muslim" loading="lazy" decoding="async">
+        <span class="dialog-sesi-pill">Bagian 3</span>
+        <span class="dialog-done-pill" id="persuasiDonePill-2" hidden><i class="fas fa-check-circle" aria-hidden="true"></i> Dipahami</span>
+        <div class="dialog-thumb-hover" aria-hidden="true">
+          <span><i class="fas fa-magnifying-glass-plus"></i> Klik untuk perbesar</span>
+        </div>
+      </div>
+      <div class="dialog-card-body">
+        <div class="dialog-meta-row">
+          <span><i class="fas fa-heart" aria-hidden="true"></i> Studi Kasus Khusus</span>
+          <span><i class="far fa-clock" aria-hidden="true"></i> 1 menit</span>
+        </div>
+        <h3>Menjawab: &ldquo;Sudah Halal karena Muslim&rdquo;</h3>
+        <p>Pendekatan halus tanpa berdebat aqidah — fokus pada bukti resmi BPJPH, manfaat bisnis, dan program gratis mumpung ada.</p>
+        <div class="dialog-card-footer">
+          <span class="dialog-cta">Baca Infografis <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="tip-box" style="margin-top:20px;margin-bottom:20px;">
+    <i class="fas fa-lightbulb"></i>
+    <div class="tip-text">
+      <strong>Prinsip Emas P3H:</strong> Jangan pernah memaksa atau memanipulasi. Tugas P3H adalah <strong>mengedukasi dan memfasilitasi</strong> — pelaku usaha yang paham manfaatnya sendiri yang akan paling konsisten menjaga kehalalan produknya.
     </div>
   </div>
 
@@ -1986,63 +1800,6 @@ content="Tutor P3H Darussunah">
 </div><!-- /tab-troubleshoot -->
 
 
-<!-- ─────────────── TAB TABEL KBLI (inline, ternamespace #kbliRoot) ─────────────── -->
-<div id="tab-kbli" class="tab-content">
-  
-<div id="kbliRoot">
-<header class="top">
-  <div class="top-inner">
-    <img class="logo" src="images/logo-kbli.png" alt="Logo LP3H Darussunah">
-    <div class="top-text">
-      <h1>Tabel Pencarian Cepat KBLI — Sertifikasi Halal Self Declare</h1>
-      <p>LP3H Darussunah · Lembaga Pendamping Proses Produk Halal</p>
-    </div>
-  </div>
-  <div class="top-meta">
-    Disusun dari dua acuan resmi: <b>Lampiran III Keputusan Kepala BPJPH Nomor 146 Tahun 2025</b> (padanan KBLI dengan Jenis Produk Self Declare) dan <b>Daftar Produk yang Bisa Diajukan Sertifikasi Halal SEHATI 2026</b> (rincian jenis produk per kelompok) — kategori Makanan &amp; Minuman.
-  </div>
-</header>
-
-<div class="search-bar">
-  <div class="search-inner">
-    <div class="search-row">
-      <span class="icon">🔍</span>
-      <input type="text" id="kbliSearchInput" placeholder="Cari kode KBLI, nama industri, kelompok, atau nama produk... (mis. 10794 / keripik tempe / kerupuk)" autocomplete="off">
-    </div>
-    <div class="filters">
-      <span class="chip active" data-kat="Semua">Semua</span>
-      <span class="chip" data-kat="Makanan">🍛 Makanan</span>
-      <span class="chip" data-kat="Minuman">🥤 Minuman</span>
-      <button class="expand-all-btn" id="kbliExpandBtn">Buka semua kelompok</button>
-    </div>
-    <div class="result-count" id="kbliResultCount"></div>
-    <div class="hint">Ketik kode KBLI untuk cari kelompoknya, atau ketik nama produk (mis. "nastar", "kerupuk", "sari jeruk") untuk menemukan KBLI yang sesuai.</div>
-  </div>
-</div>
-
-<div class="kbli-groups">
-  <div id="kbliGroups"></div>
-  <div class="no-result" id="kbliNoResult" style="display:none;">
-    <span class="emoji">🔎</span>
-    Tidak ditemukan KBLI atau produk yang cocok. Coba kata kunci lain.
-  </div>
-</div>
-
-<div class="kbli-footer-note">
-  <div class="footer-inner">
-    <strong>© LP3H Darussunah</strong> — Alat bantu internal untuk Pendamping Proses Produk Halal (P3H) dan Mitra Admin SIHALAL. Dokumen dan alat ini disusun untuk keperluan pendampingan pelaku usaha mikro dan kecil dalam proses sertifikasi halal Self Declare, dan <strong>hanya untuk penggunaan internal LP3H Darussunah</strong>. Dilarang memperbanyak, mendistribusikan, atau menggunakan untuk kepentingan komersial di luar lingkup LP3H Darussunah tanpa izin tertulis.
-    <div class="sumber">
-      Sumber acuan: Lampiran III Keputusan Kepala BPJPH Nomor 146 Tahun 2025 dan Daftar Produk Sertifikasi Halal SEHATI 2026. Satu kode KBLI dapat mencakup lebih dari satu kelompok produk dan sebaliknya. Rincian produk pada tabel bersifat contoh untuk membantu identifikasi cepat, bukan daftar lengkap dan tidak menggantikan verifikasi bahan/proses aktual pelaku usaha maupun KBLI final pada NIB/OSS.
-    </div>
-  </div>
-</div>
-</div>
-  <script src="js/kbli.js"></script>
-</div>
-
-
-
-
 <!-- ══════════════════════════════
      FOOTER
 ══════════════════════════════ -->
@@ -2063,17 +1820,62 @@ content="Tutor P3H Darussunah">
     <span><i class="fas fa-map-marker-alt"></i> Indonesia</span>
     <span><i class="fab fa-youtube"></i> @lp3hdarussunah</span>
   </div>
-  <p class="footer-copy">&copy; 2026 LP3H Darussunah · Portal Tutor Digital P3H · Semua materi dilindungi undang-undang dilarang menyebarkan di luar P3H Darussunah</p>
+  <p class="footer-copy">&copy; 2027 LP3H Darussunah · Portal Tutor Digital P3H · Semua materi dilindungi undang-undang dilarang menyebarkan di luar P3H Darussunah</p>
 </footer>
 
 </main>
 </div><!-- /content-col -->
 </div><!-- /app-shell -->
 
+<!-- MODAL LIGHTBOX INFOGRAFIS DIALOG LAPANGAN -->
+<div class="dialog-modal" id="dialogModal" role="dialog" aria-modal="true" aria-labelledby="dialogModalTitle" onclick="if(event.target===this)closeDialogModal()">
+  <div class="dialog-modal-panel">
+    <div class="dialog-modal-head">
+      <div class="dialog-modal-title-wrap">
+        <span class="dialog-modal-badge" id="dialogModalBadge">Sesi 1 / 4</span>
+        <h3 id="dialogModalTitle">Cara Menyapa Pelaku Usaha</h3>
+      </div>
+      <div class="dialog-modal-tools">
+        <button type="button" class="dialog-tool-btn" onclick="zoomDialog(-0.15)" aria-label="Perkecil gambar" title="Perkecil">
+          <i class="fas fa-minus" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="dialog-tool-btn dialog-zoom-label" id="dialogZoomLabel" onclick="resetDialogZoom()" title="Reset ukuran 100%">100%</button>
+        <button type="button" class="dialog-tool-btn" onclick="zoomDialog(0.15)" aria-label="Perbesar gambar" title="Perbesar">
+          <i class="fas fa-plus" aria-hidden="true"></i>
+        </button>
+        <a class="dialog-tool-btn" id="dialogDownloadBtn" href="#" download aria-label="Simpan gambar ke perangkat" title="Simpan gambar">
+          <i class="fas fa-download" aria-hidden="true"></i>
+        </a>
+        <button type="button" class="dialog-tool-btn dialog-close-btn" onclick="closeDialogModal()" aria-label="Tutup pratinjau">
+          <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="dialog-modal-viewport" id="dialogViewport">
+      <div class="dialog-stage" id="dialogStage">
+        <img id="dialogModalImg" src="" alt="" decoding="async">
+      </div>
+    </div>
+
+    <div class="dialog-modal-foot">
+      <button type="button" class="dialog-nav-btn" id="dialogPrevBtn" onclick="navigateDialog(-1)">
+        <i class="fas fa-chevron-left" aria-hidden="true"></i> Sebelumnya
+      </button>
+      <button type="button" class="dialog-done-btn" id="dialogDoneBtn" onclick="toggleDialogDoneCurrent()">
+        <i class="far fa-check-circle" aria-hidden="true"></i> Tandai Dipahami
+      </button>
+      <button type="button" class="dialog-nav-btn" id="dialogNextBtn" onclick="navigateDialog(1)">
+        Berikutnya <i class="fas fa-chevron-right" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
 <!-- WA Floating Button -->
 <a href="https://wa.me/6281386108624?text=Halo%20Admin%20LP3H%20Darussunah,%20saya%20P3H%20ingin%20berkonsultasi..." class="wa-helpdesk" target="_blank" rel="noopener noreferrer" aria-label="Chat Help Desk LP3H Darussunah via WhatsApp (buka di tab baru)">
   <i class="fab fa-whatsapp" aria-hidden="true"></i>
 </a>
-<script src="js/main.js"></script>
+<script src="js/main.js?v=2027.4"></script>
 </body>
 </html>
